@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { clerkMiddleware } from "@clerk/express";
 import type { Request, Response, NextFunction } from "express";
 
 // ---- Route imports (edit only under your own name) ----
@@ -22,6 +23,13 @@ if (!frontendUrl) {
 }
 
 app.use(cors({ origin: frontendUrl }));
+
+app.use(
+  clerkMiddleware({
+    authorizedParties: [frontendUrl],
+  })
+);
+
 app.use(express.json());
 
 // ---- Route mounting (edit only under your own name) ----
