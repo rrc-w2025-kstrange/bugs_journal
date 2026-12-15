@@ -42,7 +42,7 @@ export const bugService = {
   },
 
   // Checks the rules, then asks the repository to add the bug
-  async addBug(input: CreateBugInput): Promise<Bug> {
+  async addBug(input: CreateBugInput, token: string): Promise<Bug> {
     const nameError = this.validateBugName(input.name);
     if (nameError) {
       throw new Error(nameError);
@@ -58,16 +58,16 @@ export const bugService = {
       input.category
     );
 
-    return bugRepository.add(bugInput);
+    return bugRepository.add(bugInput, token);
   },
 
   // Checks the ID, then asks the repository to remove the bug
-  async removeBug(id: number): Promise<void> {
+  async removeBug(id: number, token: string): Promise<void> {
     if (!Number.isInteger(id) || id < 0) {
       throw new Error("Invalid bug ID.");
     }
   
-    await bugRepository.remove(id);
+    await bugRepository.remove(id, token);
   },
 
   // Validates the form in collection page

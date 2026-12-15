@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "@clerk/react";
 import { bugService } from "../services/bugService";
 import type { Bug, CreateBugInput } from "../types/bug";
 
@@ -16,6 +17,7 @@ import type { Bug, CreateBugInput } from "../types/bug";
  * }
  */
 export function useBugs() {
+    const { getToken } = useAuth();
     const [bugs, setBugs] = useState<Bug[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -52,7 +54,13 @@ export function useBugs() {
         setError(null);
 
         try {
-            const bug = await bugService.addBug(input);
+            const token = await getToken();
+
+            if (!token) {
+                throw new Error("You must be logged in.");
+            }
+
+            const bug = await bugService.addBug(input, token);
 
             setBugs((current) => [...current, bug]);
 
@@ -70,7 +78,13 @@ export function useBugs() {
         setError(null);
 
         try {
-            await bugService.removeBug(id);
+            const token = await getToken();
+
+            if (!token) {
+                throw new Error("You must be logged in.");
+            }
+
+            await bugService.removeBug(id, token);
 
             setBugs((current) => current.filter((bug) => bug.id !== id));
 
