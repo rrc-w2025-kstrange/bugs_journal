@@ -22,7 +22,6 @@ model Bug {
 // --- MICHAEL'S TABLE ---
 model User {
   id             String   @id
-  name           String
   CollectedBugs  CollectedBug[]
 }
 
