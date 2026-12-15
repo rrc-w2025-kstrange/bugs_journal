@@ -21,14 +21,14 @@ model Bug {
 
 // --- MICHAEL'S TABLE ---
 model User {
-  id             Int      @id @default(autoincrement())
+  id             String   @id
   name           String
   CollectedBugs  CollectedBug[]
 }
 
 model CollectedBug {
   id             Int      @id @default(autoincrement())
-  userId         Int
+  userId         String
   bugId          Int
   dateCollected DateTime @default(now())
 
