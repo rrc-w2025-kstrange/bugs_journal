@@ -1,8 +1,10 @@
 import { prisma } from '../db/prisma.js';
 
 export const collectedBugRepository = {
-  findAll: async () => {
+  // Only returns the bugs that belong to this user
+  findAllForUser: async (userId: string) => {
     const rows = await prisma.collectedBug.findMany({
+      where: { userId },
       include: { bug: true }
     });
     // Map the nested bug data to the top level for the frontend
@@ -17,11 +19,11 @@ export const collectedBugRepository = {
     }));
   },
 
-  create: async (data: { userId: number; bugId: number }) => {
+  create: async (userId: string, bugId: number) => {
     const row = await prisma.collectedBug.create({
       data: {
-        userId: data.userId,
-        bugId: data.bugId,
+        userId,
+        bugId,
       },
       include: { bug: true }
     });
@@ -37,9 +39,10 @@ export const collectedBugRepository = {
     };
   },
 
-  remove: async (id: number) => {
+  // Needs both the id AND the userId, so nobody can delete someone else's row
+  remove: async (id: number, userId: string) => {
     const result = await prisma.collectedBug.deleteMany({
-      where: { id }
+      where: { id, userId }
     });
     return result.count > 0; 
   }
