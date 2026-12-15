@@ -1,3 +1,4 @@
+import { Show } from "@clerk/react";
 import type { Bug } from "../../../types/bug";
 
 /**
@@ -17,7 +18,9 @@ export function BugItem({
             {bug.scientificName && (
                 <em className="bug-sci"> ({bug.scientificName})</em>
             )}
-            <button onClick={onRemoveClick}>Remove</button>
+            <Show when="signed-in">
+                <button onClick={onRemoveClick}>Remove</button>
+            </Show>
         </li>
     );
 }

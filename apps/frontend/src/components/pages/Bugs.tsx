@@ -1,3 +1,4 @@
+import { Show, SignInButton } from "@clerk/react";
 import type { CreateBugInput } from "../../types/bug";
 import { useBugs } from "../../hooks/useBugs";
 import { bugService } from "../../services/bugService";
@@ -47,7 +48,15 @@ export function Bugs({
             </header>
             <main>
                 <p>Total Bugs Discovered: {bugCount}</p>
-                <AddBugForm onAdd={handleAdd} />
+                <Show when="signed-in">
+                    <AddBugForm onAdd={handleAdd} />
+                </Show>
+                <Show when="signed-out">
+                    <p>Log in to add or remove bugs.</p>
+                    <SignInButton mode="modal">
+                        <button>Log In</button>
+                    </SignInButton>
+                </Show>
                 {error && <p className="form-error" role="alert">{error}</p>}
                 {loading ? (
                     <p>Loading bugs...</p>
