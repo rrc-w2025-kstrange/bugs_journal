@@ -5,6 +5,7 @@ import { validateCollectedBugBody, validateCollectedBugId } from "../validations
 const router = Router();
 
 router.get("/", collectedBugController.getAll);
+router.get("/mine", collectedBugController.getMine);
 router.post("/", validateCollectedBugBody, collectedBugController.create);
 router.delete("/:id", validateCollectedBugId, collectedBugController.delete);
 

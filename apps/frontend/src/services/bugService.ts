@@ -109,16 +109,16 @@ export const bugService = {
   },
 
   // Collection repo wrapper
-  getCollectedBugs: async (): Promise<CollectedBug[]> => {
-    return await collectionRepository.getCollectedBugs();
+  getCollectedBugs: async (token: string): Promise<CollectedBug[]> => {
+    return await collectionRepository.getCollectedBugs(token);
   },
 
-  addCollectedBug: async(newBug: NewCollectedBug): Promise<CollectedBug> => {
-    return await collectionRepository.addCollectedBug(newBug);
+  addCollectedBug: async(newBug: NewCollectedBug, token: string): Promise<CollectedBug> => {
+    return await collectionRepository.addCollectedBug(newBug, token);
   },
   
-  async removeCollectedBug(id: number): Promise<void> {
-    return collectionRepository.removeCollectedBug(id);
+  async removeCollectedBug(id: number, token: string): Promise<void> {
+    return collectionRepository.removeCollectedBug(id, token);
   },
 
   // Shared remove function for all 3 pages

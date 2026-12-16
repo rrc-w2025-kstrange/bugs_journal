@@ -2,7 +2,6 @@ import type { RequestHandler } from "express";
 import { z } from "zod";
 
 const createCollectedBugSchema = z.object({
-  userId: z.number().int().positive(),
   bugId: z.number().int().positive()
 }).strict();
 

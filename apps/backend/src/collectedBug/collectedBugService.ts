@@ -5,7 +5,11 @@ export const collectedBugService = {
     return collectedBugRepository.findAll();
   },
 
-  add(input:  {userId: number; bugId: number}) {
+  getByUserId(userId: number) {
+    return collectedBugRepository.findByUserId(userId);
+  },
+
+  add(input: { userId: number; bugId: number }) {
     return collectedBugRepository.create(input);
   },
 

@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { Show, SignInButton, UserButton } from "@clerk/react";
 import "./Nav.css";
 
 /**
@@ -19,7 +20,22 @@ export function Nav() {
             </NavLink> 
             <NavLink to="/identification">
                 Identification
-            </NavLink>            
+            </NavLink>
+
+            {/* Clerk auth buttons */}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
+                <Show when="signed-out">
+                    <SignInButton mode="modal">
+                        <button style={{ padding: "6px 12px", cursor: "pointer" }}>
+                            Log In
+                        </button>
+                    </SignInButton>
+                </Show>
+
+                <Show when="signed-in">
+                    <UserButton />
+                </Show>
+            </div>
         </nav>
     );
 }
