@@ -83,19 +83,6 @@ export const bugService = {
     return new Date().toISOString().split("T")[0];
   },
 
-  // Build collection object
-  buildCollectedBug(commonName: string, scientificName: string, order: string, habitat: string) {
-    return {
-      id: this.generateUniqueId(),
-      userId: 1, // Temporary user ID
-      commonName: commonName,
-      scientificName: scientificName,
-      order: order,
-      habitat: habitat,
-      dateCollected: this.getFormattedDate()
-    };
-  },
-
   // For identification object
   buildSubmission(name: string, identification: string, photoUrl: string | undefined, requestIdentification: boolean) {
     return {
