@@ -4,11 +4,16 @@ import type { CollectedBug, NewCollectedBug } from "../types/collectedBug";
 import { bugService } from "../services/bugService"; 
 
 export function useCollection() {
-    const { getToken } = useAuth();
+    const { getToken, isSignedIn } = useAuth();
     const [collectedBugs, setCollectedBugs] = useState<CollectedBug[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(Boolean(isSignedIn));
 
     useEffect(() => {
+        // Guests have no collection, so there is nothing to load.
+        if (!isSignedIn) {
+            return;
+        }
+
         let ignore = false;
 
         async function loadBugs() {
@@ -37,7 +42,7 @@ export function useCollection() {
         return () => {
             ignore = true;
         };
-    }, [getToken]);
+    }, [getToken, isSignedIn]);
 
     const addBug = async (newBug: NewCollectedBug) => {
         try {

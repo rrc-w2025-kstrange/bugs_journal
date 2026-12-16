@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Show } from "@clerk/react";
 import { bugService } from "../../services/bugService";
 
 interface IdentificationFormProps {
@@ -78,12 +79,10 @@ interface BugSubmission {
 
 interface IdentificationProps {
   bugCount: number;
-  setBugCount: React.Dispatch<React.SetStateAction<number>>;
 }
 
 export default function Identification({
   bugCount,
-  setBugCount,
 }: IdentificationProps) {
   const [name, setName] = useState("");
   const [identification, setIdentification] = useState("");
@@ -102,10 +101,6 @@ export default function Identification({
     const newSubmission = bugService.buildSubmission(name, identification, photoUrl, requestIdentification);
 
     setSubmissions((current) => [...current, newSubmission]);
-
-    // Use service to update the bug count
-    setBugCount((current) => bugService.adjustCount(current, 1));
-
     setName("");
     setIdentification("");
     setPhoto(null);
@@ -117,9 +112,6 @@ export default function Identification({
     setSubmissions((current) =>
       bugService.removeById(current, id)
     );
-
-    // Use service to update count
-    setBugCount((current) => bugService.adjustCount(current, -1));
   }
 
   return (
@@ -131,9 +123,11 @@ export default function Identification({
         identifying it.
       </p>
 
-      <p>
-        <strong>Total Bugs Discovered:</strong> {bugCount}
-      </p>
+      <Show when="signed-in">
+        <p>
+          <strong>Total Bugs Discovered:</strong> {bugCount}
+        </p>
+      </Show>
 
       <IdentificationForm
         name={name}
