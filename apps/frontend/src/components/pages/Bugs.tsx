@@ -26,10 +26,9 @@ export function Bugs({ bugCount }: { bugCount: number }) {
                     <AddBugForm onAdd={addBug} />
                 </Show>
                 <Show when="signed-out">
-                    <p>Log in to add or remove bugs.</p>
-                    <SignInButton mode="modal">
-                        <button>Log In</button>
-                    </SignInButton>
+                    <p className="login-message">
+                        Log in to add or remove bugs.
+                    </p>
                 </Show>
                 {error && <p className="form-error" role="alert">{error}</p>}
                 {loading ? (
