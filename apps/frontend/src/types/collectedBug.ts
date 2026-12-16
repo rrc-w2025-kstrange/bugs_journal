@@ -1,6 +1,6 @@
 export interface CollectedBug {
     id: number;
-    userId: number;
+    userId: string;
     bugId: number;
     name: string;
     scientificName: string | null;
@@ -8,4 +8,5 @@ export interface CollectedBug {
     dateCollected: string;
 }
 
-export type NewCollectedBug = Pick<CollectedBug, 'userId' | 'bugId'>;
+// The user ID is no longer sent from the front end. The back end gets it from the login token.
+export type NewCollectedBug = Pick<CollectedBug, 'bugId'>;

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { bugController } from "../controllers/bugController";
+import { requireUser } from "../middleware/requireUser";
 import {
   validateBugBody,
   validateBugId
@@ -9,6 +10,6 @@ export const bugRoutes = Router();
 
 bugRoutes.get("/", bugController.getAll);
 
-bugRoutes.post("/", validateBugBody, bugController.add);
+bugRoutes.post("/", requireUser, validateBugBody, bugController.add);
 
-bugRoutes.delete("/:id", validateBugId, bugController.remove);
+bugRoutes.delete("/:id", requireUser, validateBugId, bugController.remove);

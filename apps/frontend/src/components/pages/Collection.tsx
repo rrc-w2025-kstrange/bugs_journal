@@ -1,13 +1,19 @@
 import { useState } from 'react';
+import { useAuth, SignInButton } from '@clerk/react';
 import type { FormEvent } from 'react';
-import { useCollection } from '../../hooks/useCollection';
+import type { CollectedBug, NewCollectedBug } from '../../types/collectedBug';
 import { useBugs } from '../../hooks/useBugs';
 
-// Temporary: there is no login yet, so everyone is user 1
-const CURRENT_USER_ID = 1;
+// This is the real collection page. It only runs for logged-in users.
+// The collection itself is loaded in App, so the total can be shared with other pages.
+interface CollectionProps {
+  collectedBugs: CollectedBug[];
+  addBug: (newBug: NewCollectedBug) => Promise<void>;
+  removeBug: (id: number) => Promise<void>;
+}
 
-export default function Collection() {
-  const { collectedBugs, addBug, removeBug } = useCollection();
+// This is the real collection page. It only runs for logged-in users.
+function CollectionContent({ collectedBugs, addBug, removeBug }: CollectionProps) {
   const { bugs } = useBugs(); 
 
   const [selectedBugId, setSelectedBugId] = useState('');
@@ -26,7 +32,7 @@ export default function Collection() {
     }
 
     setError('');
-    await addBug({ userId: CURRENT_USER_ID, bugId: Number(selectedBugId) });
+    await addBug({ bugId: Number(selectedBugId) });
     setSelectedBugId('');
   };
 
@@ -76,4 +82,28 @@ export default function Collection() {
       </ul>
     </section>
   );
+}
+
+// Guard: guests see a login message, logged-in users see their own collection.
+export default function Collection(props: CollectionProps) {
+  const { isLoaded, isSignedIn, userId } = useAuth();
+
+  if (!isLoaded) {
+    return <p>Loading...</p>;
+  }
+
+  if (!isSignedIn || !userId) {
+    return (
+      <section>
+        <h2>My Bug Collection</h2>
+        <p>Log in to see and manage your bug collection.</p>
+        <SignInButton mode="modal">
+          <button>Log In</button>
+        </SignInButton>
+      </section>
+    );
+  }
+
+  // key={userId} makes React start fresh if a different account logs in.
+  return <CollectionContent key={userId} {...props} />;
 }

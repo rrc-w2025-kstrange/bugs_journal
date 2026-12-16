@@ -17,19 +17,23 @@ export const bugRepository = {
         return readJson<Bug[]>(response);
     },
 
-    async add(input: CreateBugInput): Promise<Bug> {
+    async add(input: CreateBugInput, token: string): Promise<Bug> {
         const response = await fetch(endpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+            },
             body: JSON.stringify(input),
         });
 
         return readJson<Bug>(response);
     },
 
-    async remove(id: number): Promise<boolean> {
+    async remove(id: number, token: string): Promise<boolean> {
         const response = await fetch(`${endpoint}/${id}`, {
             method: "DELETE",
+            headers: { "Authorization": `Bearer ${token}` },
         });
 
         if (response.status === 404) return false;

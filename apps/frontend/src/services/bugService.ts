@@ -42,7 +42,7 @@ export const bugService = {
   },
 
   // Checks the rules, then asks the repository to add the bug
-  async addBug(input: CreateBugInput): Promise<Bug> {
+  async addBug(input: CreateBugInput, token: string): Promise<Bug> {
     const nameError = this.validateBugName(input.name);
     if (nameError) {
       throw new Error(nameError);
@@ -58,16 +58,16 @@ export const bugService = {
       input.category
     );
 
-    return bugRepository.add(bugInput);
+    return bugRepository.add(bugInput, token);
   },
 
   // Checks the ID, then asks the repository to remove the bug
-  async removeBug(id: number): Promise<void> {
+  async removeBug(id: number, token: string): Promise<void> {
     if (!Number.isInteger(id) || id < 0) {
       throw new Error("Invalid bug ID.");
     }
   
-    await bugRepository.remove(id);
+    await bugRepository.remove(id, token);
   },
 
   // Validates the form in collection page
@@ -83,19 +83,6 @@ export const bugService = {
     return new Date().toISOString().split("T")[0];
   },
 
-  // Build collection object
-  buildCollectedBug(commonName: string, scientificName: string, order: string, habitat: string) {
-    return {
-      id: this.generateUniqueId(),
-      userId: 1, // Temporary user ID
-      commonName: commonName,
-      scientificName: scientificName,
-      order: order,
-      habitat: habitat,
-      dateCollected: this.getFormattedDate()
-    };
-  },
-
   // For identification object
   buildSubmission(name: string, identification: string, photoUrl: string | undefined, requestIdentification: boolean) {
     return {
@@ -109,16 +96,16 @@ export const bugService = {
   },
 
   // Collection repo wrapper
-  getCollectedBugs: async (): Promise<CollectedBug[]> => {
-    return await collectionRepository.getCollectedBugs();
+  getCollectedBugs: async (token: string): Promise<CollectedBug[]> => {
+    return await collectionRepository.getCollectedBugs(token);
   },
 
-  addCollectedBug: async(newBug: NewCollectedBug): Promise<CollectedBug> => {
-    return await collectionRepository.addCollectedBug(newBug);
+  addCollectedBug: async(newBug: NewCollectedBug, token: string): Promise<CollectedBug> => {
+    return await collectionRepository.addCollectedBug(newBug, token);
   },
   
-  async removeCollectedBug(id: number): Promise<void> {
-    return collectionRepository.removeCollectedBug(id);
+  async removeCollectedBug(id: number, token: string): Promise<void> {
+    return collectionRepository.removeCollectedBug(id, token);
   },
 
   // Shared remove function for all 3 pages
