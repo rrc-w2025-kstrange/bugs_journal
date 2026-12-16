@@ -22,7 +22,7 @@ export function Bugs({ bugCount }: { bugCount: number }) {
             </header>
             <main>
                 <Show when="signed-in">
-                    <p>Total Bugs Discovered: {bugCount}</p>
+                    <p className="bug-count">Total Bugs Discovered: {bugCount}</p>
                     <AddBugForm onAdd={addBug} />
                 </Show>
                 <Show when="signed-out">
